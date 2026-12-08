@@ -30,18 +30,20 @@ jobs:
 
       - name: Preparar entorno Laravel
         run: |
-          cp .env.example .env
-          php artisan key:generate
+          cp .env.testing .env
           touch database/database.sqlite
+          php artisan key:generate --force
 
       - name: Ejecutar migraciones
         env:
+          APP_ENV: testing
           DB_CONNECTION: sqlite
           DB_DATABASE: database/database.sqlite
-        run: php artisan migrate --force
+        run: php artisan migrate --env=testing --force
 
       - name: Ejecutar pruebas
         env:
+          APP_ENV: testing
           DB_CONNECTION: sqlite
           DB_DATABASE: database/database.sqlite
         run: php artisan test
