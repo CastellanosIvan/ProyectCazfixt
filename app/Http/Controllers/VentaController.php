@@ -15,6 +15,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Throwable;
@@ -54,7 +55,10 @@ class VentaController extends Controller
     public function store(VentaRequest $request): RedirectResponse
     {
         $datos = $request->validated();
-        $venta = DB::transaction(function () use ($datos, $request): Venta {
+        $comprobantePath = $request->file('comprobante')->store('comprobantes', 'private');
+
+        try {
+            $venta = DB::transaction(function () use ($datos, $request, $comprobantePath): Venta {
             $producto = Producto::whereKey($datos['producto_id'])->lockForUpdate()->firstOrFail();
             if (! $producto->activo) throw ValidationException::withMessages(['producto_id' => 'El producto ya no está disponible para compra.']);
             if ($producto->existencia < $datos['cantidad']) throw ValidationException::withMessages(['cantidad' => "Existencias insuficientes: sólo quedan {$producto->existencia} unidades."]);
@@ -67,8 +71,13 @@ class VentaController extends Controller
                 'precio_unitario' => $producto->precio,
                 'total' => round((float) $producto->precio * (int) $datos['cantidad'], 2),
                 'fecha' => now(),
+                'comprobante_path' => $comprobantePath,
             ]);
-        });
+            });
+        } catch (Throwable $exception) {
+            Storage::disk('private')->delete($comprobantePath);
+            throw $exception;
+        }
 
         $venta->load(['producto', 'cliente', 'vendedor']);
         Bitacora::registrar('ventas', 'Venta registrada', ['venta_id' => $venta->id, 'producto_id' => $venta->producto_id, 'producto_nombre' => $venta->producto?->nombre, 'cantidad' => $venta->cantidad, 'total' => (float) $venta->total, 'cliente_id' => $venta->cliente_id, 'vendedor_id' => $venta->vendedor_id]);
@@ -97,5 +106,14 @@ class VentaController extends Controller
         $this->authorize('view', $venta);
         $venta->load(['producto.categorias', 'cliente', 'vendedor']);
         return view('ventas.show', compact('venta'));
+    }
+
+    public function downloadReceipt(Venta $venta)
+    {
+        $this->authorize('view', $venta);
+        abort_unless($venta->comprobante_path && Storage::disk('private')->exists($venta->comprobante_path), 404);
+
+        $extension = pathinfo($venta->comprobante_path, PATHINFO_EXTENSION) ?: 'bin';
+        return Storage::disk('private')->download($venta->comprobante_path, 'comprobante-'.$venta->folio.'.'.$extension);
     }
 }

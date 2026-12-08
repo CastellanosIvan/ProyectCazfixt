@@ -18,7 +18,7 @@
         <div class="cf-alert cf-alert-danger mb-3">{{ $errors->first('carrito') }}</div>
     @endif
 
-    <form id="checkout-form" method="POST" action="{{ route('carrito.checkout') }}">
+    <form id="checkout-form" method="POST" action="{{ route('carrito.checkout') }}" enctype="multipart/form-data">
         @csrf
     </form>
 
@@ -104,6 +104,10 @@
                     <span class="precio" id="carrito-total">${{ number_format($total, 2) }}</span>
                 </div>
                 @if ($items->isNotEmpty())
+                    <label for="comprobante-carrito" class="form-label mt-4">Comprobante de pago</label>
+                    <input type="file" id="comprobante-carrito" name="comprobante" form="checkout-form" accept="application/pdf,image/jpeg,image/png,image/webp" class="form-control @error('comprobante') is-invalid @enderror" required>
+                    @error('comprobante')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
+                    <div class="form-text">PDF, JPG, PNG o WEBP · máximo 5 MB.</div>
                     <button class="btn btn-cf w-100 mt-4" type="submit" form="checkout-form">
                         <i class="bi bi-bag-check me-2"></i>Pagar seleccionados
                     </button>

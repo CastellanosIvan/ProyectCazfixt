@@ -80,6 +80,15 @@
                     Operación registrada en la bitácora de ventas. Conserva este folio para cualquier aclaración.
                 </div>
 
+                @if ($venta->comprobante_path)
+                    <div class="cf-card-soft p-3 mt-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                        <span><i class="bi bi-file-earmark-lock2 me-2"></i>Comprobante guardado de forma privada.</span>
+                        <a class="btn btn-outline-cf btn-sm" href="{{ route('ventas.comprobante', $venta) }}">
+                            <i class="bi bi-download me-1"></i>Descargar comprobante
+                        </a>
+                    </div>
+                @endif
+
                 <div class="d-flex flex-wrap gap-2 mt-4">
                     <a class="btn btn-cf" href="{{ route('productos.index') }}">Seguir comprando</a>
                     <a class="btn btn-outline-cf" href="{{ route('dashboard') }}">Ir a mi panel</a>

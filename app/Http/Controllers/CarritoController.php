@@ -8,8 +8,10 @@ use App\Support\Bitacora;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Throwable;
 
 class CarritoController extends Controller
 {
@@ -53,6 +55,14 @@ class CarritoController extends Controller
 
     public function checkout(Request $request): RedirectResponse
     {
+        $request->validate([
+            'comprobante' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png,webp', 'max:5120'],
+        ], [
+            'comprobante.required' => 'Adjunta el comprobante de pago para completar la compra.',
+            'comprobante.mimes' => 'El comprobante debe ser PDF, JPG, PNG o WEBP.',
+            'comprobante.max' => 'El comprobante no debe pesar más de 5 MB.',
+        ]);
+
         $carrito = collect($request->session()->get('carrito', []));
         if ($carrito->isEmpty()) return back()->with('error', 'Agrega al menos un producto antes de confirmar.');
 
@@ -74,7 +84,10 @@ class CarritoController extends Controller
             return back()->with('error', 'Los productos seleccionados ya no están en tu carrito.');
         }
 
-        $ventas = DB::transaction(function () use ($carritoSeleccionado, $request): array {
+        $comprobantePath = $request->file('comprobante')->store('comprobantes', 'private');
+
+        try {
+            $ventas = DB::transaction(function () use ($carritoSeleccionado, $request, $comprobantePath): array {
             $creadas = [];
             foreach ($carritoSeleccionado as $productoId => $cantidad) {
                 $producto = Producto::lockForUpdate()->findOrFail($productoId);
@@ -86,10 +99,14 @@ class CarritoController extends Controller
                     throw ValidationException::withMessages(['carrito' => "No puedes comprar tu propio producto: {$producto->nombre}."]);
                 }
                 $producto->decrement('existencia', $cantidad);
-                $creadas[] = Venta::create(['producto_id' => $producto->id, 'vendedor_id' => $producto->usuario_id, 'cliente_id' => $request->user()->id, 'cantidad' => $cantidad, 'precio_unitario' => $producto->precio, 'total' => round((float) $producto->precio * $cantidad, 2), 'fecha' => now()]);
+                $creadas[] = Venta::create(['producto_id' => $producto->id, 'vendedor_id' => $producto->usuario_id, 'cliente_id' => $request->user()->id, 'cantidad' => $cantidad, 'precio_unitario' => $producto->precio, 'total' => round((float) $producto->precio * $cantidad, 2), 'fecha' => now(), 'comprobante_path' => $comprobantePath]);
             }
             return $creadas;
-        });
+            });
+        } catch (Throwable $exception) {
+            Storage::disk('private')->delete($comprobantePath);
+            throw $exception;
+        }
 
         $restantes = $carrito->reject(
             fn (mixed $cantidad, mixed $productoId): bool => $seleccionados->contains((int) $productoId)

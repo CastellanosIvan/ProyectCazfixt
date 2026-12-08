@@ -20,14 +20,20 @@
     <div class="row g-4">
         <div class="col-lg-6">
             <div class="card overflow-hidden">
-                @if ($producto->imagen_url)
-                    <img src="{{ $producto->imagen_url }}" alt="{{ $producto->nombre }}" class="w-100" style="height: 420px; object-fit: cover;">
+                @if ($producto->imagenes_urls)
+                    <div class="row g-2 p-2">
+                        @foreach ($producto->imagenes_urls as $url)
+                            <div class="col-{{ $loop->first ? '12' : '6' }}">
+                                <img src="{{ $url }}" alt="{{ $producto->nombre }}" class="w-100" style="height: {{ $loop->first ? '420px' : '150px' }}; object-fit: cover; border-radius: 8px;">
+                            </div>
+                        @endforeach
+                    </div>
                 @else
                     <div class="producto-placeholder" style="height: 420px; font-size: 5rem;"><i class="bi bi-cpu"></i></div>
                 @endif
             </div>
 
-            @if ($producto->imagen_url === null)
+            @if (! $producto->imagenes_urls)
                 <p class="small texto-muted mt-2 mb-0">
                     <i class="bi bi-info-circle me-1"></i>Este producto aún no tiene fotografía; su descripción y SKU son la referencia.
                 </p>
@@ -82,7 +88,7 @@
                                     </button>
                                 </div>
                             </form>
-                            <form method="POST" action="{{ route('ventas.store') }}" class="col-md-6">
+                            <form method="POST" action="{{ route('ventas.store') }}" class="col-md-6" enctype="multipart/form-data">
                                 @csrf
                                 <input type="hidden" name="producto_id" value="{{ $producto->id }}">
                                 <label for="cantidad" class="form-label">Cantidad para comprar</label>
@@ -93,6 +99,10 @@
                                         <i class="bi bi-bag-check me-1"></i>Comprar ahora
                                     </button>
                                 </div>
+                                <label for="comprobante-directo" class="form-label mt-2">Comprobante de pago</label>
+                                <input type="file" id="comprobante-directo" name="comprobante" accept="application/pdf,image/jpeg,image/png,image/webp" class="form-control @error('comprobante') is-invalid @enderror" required>
+                                @error('comprobante')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
+                                <div class="form-text">PDF, JPG, PNG o WEBP · máximo 5 MB.</div>
                                 @error('cantidad')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                             </form>
                         </div>

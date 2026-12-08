@@ -19,7 +19,7 @@ class ProductoController extends Controller
     {
         $filtros = $request->validated();
 
-        $productos = Producto::with(['categorias', 'vendedor'])
+        $productos = Producto::with(['categorias', 'vendedor', 'imagenes'])
             ->activos()
             ->buscar($filtros['q'] ?? null)
             ->deCategoria(isset($filtros['categoria_id']) ? (int) $filtros['categoria_id'] : null)
@@ -43,11 +43,11 @@ class ProductoController extends Controller
     {
         $this->authorize('view', $producto);
 
-        $producto->load(['categorias', 'vendedor']);
+        $producto->load(['categorias', 'vendedor', 'imagenes']);
 
         $idsCategorias = $producto->categorias->pluck('id');
 
-        $relacionados = Producto::with(['categorias', 'vendedor'])
+        $relacionados = Producto::with(['categorias', 'vendedor', 'imagenes'])
             ->whereKeyNot($producto->id)
             ->whereHas('categorias', fn ($query) => $query->whereIn('categorias.id', $idsCategorias))
             ->disponibles()
@@ -71,16 +71,18 @@ class ProductoController extends Controller
     {
         $datos = $request->validated();
 
-        $atributos = Arr::except($datos, ['categorias', 'imagen']);
+        $atributos = Arr::except($datos, ['categorias', 'imagenes', 'eliminar_imagenes']);
         $atributos['usuario_id'] = $request->user()->id;
         $atributos['activo'] = $request->boolean('activo');
 
-        if ($request->hasFile('imagen')) {
-            $atributos['imagen'] = $request->file('imagen')->store('productos', 'public');
-        }
-
         $producto = Producto::create($atributos);
         $producto->categorias()->sync($datos['categorias']);
+
+        foreach ($request->file('imagenes', []) as $orden => $imagen) {
+            $ruta = $imagen->store('productos', 'public');
+            $producto->imagenes()->create(['ruta' => $ruta, 'orden' => $orden]);
+        }
+        $producto->update(['imagen' => $producto->imagenes()->value('ruta')]);
 
         Bitacora::registrar('productos', 'Producto creado', [
             'producto_id' => $producto->id,
@@ -100,7 +102,7 @@ class ProductoController extends Controller
         $this->authorize('update', $producto);
 
         return view('productos.edit', [
-            'producto' => $producto->load('categorias'),
+            'producto' => $producto->load(['categorias', 'imagenes']),
             'categorias' => Categoria::orderBy('nombre')->get(),
         ]);
     }
@@ -109,19 +111,23 @@ class ProductoController extends Controller
     {
         $datos = $request->validated();
 
-        $atributos = Arr::except($datos, ['categorias', 'imagen']);
+        $atributos = Arr::except($datos, ['categorias', 'imagenes', 'eliminar_imagenes']);
         $atributos['activo'] = $request->boolean('activo');
-
-        if ($request->hasFile('imagen')) {
-            if ($producto->imagen) {
-                Storage::disk('public')->delete($producto->imagen);
-            }
-
-            $atributos['imagen'] = $request->file('imagen')->store('productos', 'public');
-        }
 
         $producto->update($atributos);
         $producto->categorias()->sync($datos['categorias']);
+
+        $producto->imagenes()->whereIn('id', $datos['eliminar_imagenes'] ?? [])->get()->each(function ($imagen): void {
+            Storage::disk('public')->delete($imagen->ruta);
+            $imagen->delete();
+        });
+
+        $siguienteOrden = (int) ($producto->imagenes()->max('orden') ?? -1) + 1;
+        foreach ($request->file('imagenes', []) as $imagen) {
+            $ruta = $imagen->store('productos', 'public');
+            $producto->imagenes()->create(['ruta' => $ruta, 'orden' => $siguienteOrden++]);
+        }
+        $producto->update(['imagen' => $producto->imagenes()->value('ruta')]);
 
         Bitacora::registrar('productos', 'Producto actualizado', [
             'producto_id' => $producto->id,
@@ -143,7 +149,8 @@ class ProductoController extends Controller
             return back()->with('error', 'No se puede eliminar un producto con ventas registradas. Puedes marcarlo como inactivo.');
         }
 
-        if ($producto->imagen) {
+        $producto->imagenes()->get()->each(fn ($imagen) => Storage::disk('public')->delete($imagen->ruta));
+        if ($producto->imagen && ! $producto->imagenes()->where('ruta', $producto->imagen)->exists()) {
             Storage::disk('public')->delete($producto->imagen);
         }
 
@@ -158,5 +165,17 @@ class ProductoController extends Controller
         return redirect()
             ->route('productos.index')
             ->with('success', 'El producto se eliminó del catálogo.');
+    }
+
+    public function destroyImage(Request $request, Producto $producto, \App\Models\ProductoImagen $imagen): RedirectResponse
+    {
+        $this->authorize('update', $producto);
+        abort_unless($imagen->producto_id === $producto->id, 404);
+
+        Storage::disk('public')->delete($imagen->ruta);
+        $imagen->delete();
+        $producto->update(['imagen' => $producto->imagenes()->value('ruta')]);
+
+        return back()->with('success', 'Imagen eliminada correctamente.');
     }
 }

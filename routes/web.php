@@ -109,6 +109,10 @@ Route::middleware('auth')->group(function (): void {
         ->whereNumber('producto')
         ->middleware('can:delete,producto')
         ->name('productos.destroy');
+    Route::delete('/productos/{producto}/imagenes/{imagen}', [ProductoController::class, 'destroyImage'])
+        ->whereNumber('producto')
+        ->whereNumber('imagen')
+        ->name('productos.imagenes.destroy');
 
     // Categorías
     Route::get('/categorias/crear', [CategoriaController::class, 'create'])
@@ -143,6 +147,9 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/ventas/{venta}', [VentaController::class, 'show'])
         ->whereNumber('venta')
         ->name('ventas.show');
+    Route::get('/ventas/{venta}/comprobante', [VentaController::class, 'downloadReceipt'])
+        ->whereNumber('venta')
+        ->name('ventas.comprobante');
 
     // Usuarios
     Route::get('/usuarios', [UsuarioController::class, 'index'])

@@ -25,6 +25,7 @@ class Venta extends Model
         'precio_unitario',
         'total',
         'fecha',
+        'comprobante_path',
     ];
 
     /**

@@ -49,13 +49,15 @@ class ProductoRequest extends FormularioRequest
             'existencia' => ['required', 'integer', 'between:0,100000'],
             'categorias' => ['required', 'array', 'min:1', 'max:5'],
             'categorias.*' => ['integer', 'distinct', 'exists:categorias,id'],
-            'imagen' => [
-                'nullable',
+            'imagenes' => ['nullable', 'array', 'max:8'],
+            'imagenes.*' => [
                 'image',
                 'mimes:jpg,jpeg,png,webp',
                 'dimensions:min_width=400,min_height=300,max_width=3000,max_height=3000',
                 'max:2048',
             ],
+            'eliminar_imagenes' => ['nullable', 'array'],
+            'eliminar_imagenes.*' => ['integer', 'exists:producto_imagenes,id'],
             'activo' => ['boolean'],
         ];
     }
@@ -72,9 +74,10 @@ class ProductoRequest extends FormularioRequest
             'existencia.between' => 'La existencia debe estar entre 0 y 100,000 unidades.',
             'categorias.required' => 'Selecciona al menos una categoría para el producto.',
             'categorias.max' => 'Un producto puede pertenecer como máximo a 5 categorías.',
-            'imagen.dimensions' => 'La imagen debe medir entre 400x300 y 3000x3000 píxeles.',
-            'imagen.max' => 'La imagen no debe pesar más de 2 MB.',
-            'imagen.mimes' => 'La imagen debe ser JPG, PNG o WEBP.',
+            'imagenes.max' => 'Puedes subir hasta 8 imágenes por producto.',
+            'imagenes.*.dimensions' => 'Cada imagen debe medir entre 400x300 y 3000x3000 píxeles.',
+            'imagenes.*.max' => 'Cada imagen no debe pesar más de 2 MB.',
+            'imagenes.*.mimes' => 'Las imágenes deben ser JPG, PNG o WEBP.',
         ]);
     }
 
@@ -89,7 +92,7 @@ class ProductoRequest extends FormularioRequest
             'precio' => 'precio',
             'existencia' => 'existencia',
             'categorias' => 'categorías',
-            'imagen' => 'imagen',
+            'imagenes' => 'imágenes',
         ];
     }
 }

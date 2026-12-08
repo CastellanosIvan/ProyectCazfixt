@@ -43,6 +43,7 @@ class VentaRequest extends FormularioRequest
                 'integer',
                 Rule::exists('usuarios', 'id')->where('rol', Rol::Cliente->value),
             ],
+            'comprobante' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png,webp', 'max:5120'],
         ];
     }
 
@@ -79,6 +80,9 @@ class VentaRequest extends FormularioRequest
             'producto_id.exists' => 'El producto seleccionado no existe o ya no está disponible.',
             'cantidad.between' => 'Puedes comprar entre 1 y 50 unidades por operación.',
             'cliente_id.exists' => 'El cliente seleccionado no es válido.',
+            'comprobante.required' => 'Adjunta el comprobante de pago para completar la compra.',
+            'comprobante.mimes' => 'El comprobante debe ser PDF, JPG, PNG o WEBP.',
+            'comprobante.max' => 'El comprobante no debe pesar más de 5 MB.',
         ]);
     }
 

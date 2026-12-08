@@ -73,11 +73,12 @@
         </div>
 
         <div class="col-md-7">
-            <label for="imagen" class="form-label">Imagen <span class="texto-muted">(opcional)</span></label>
-            <input type="file" id="imagen" name="imagen" accept="image/jpeg,image/png,image/webp"
-                   class="form-control @error('imagen') is-invalid @enderror">
-            @error('imagen')<div class="invalid-feedback">{{ $message }}</div>@enderror
-            <div class="form-text">JPG, PNG o WEBP · entre 400x300 y 3000x3000 px · máximo 2 MB.</div>
+            <label for="imagenes" class="form-label">Imágenes <span class="texto-muted">(opcional, hasta 8)</span></label>
+            <input type="file" id="imagenes" name="imagenes[]" accept="image/jpeg,image/png,image/webp" multiple
+                   class="form-control @error('imagenes') is-invalid @enderror @error('imagenes.*') is-invalid @enderror">
+            @error('imagenes')<div class="invalid-feedback">{{ $message }}</div>@enderror
+            @error('imagenes.*')<div class="invalid-feedback">{{ $message }}</div>@enderror
+            <div class="form-text">JPG, PNG o WEBP · entre 400x300 y 3000x3000 px · máximo 2 MB por imagen.</div>
         </div>
 
         <div class="col-md-5">
@@ -89,11 +90,16 @@
             </div>
         </div>
 
-        @if ($editando && $producto->imagen_url)
+        @if ($editando && $producto->imagenes->isNotEmpty())
             <div class="col-12">
-                <div class="d-flex align-items-center gap-3">
-                    <img src="{{ $producto->imagen_url }}" alt="Imagen actual" style="height: 70px; width: 100px; object-fit: cover; border-radius: 8px; border:1px solid var(--cf-border);">
-                    <span class="small texto-muted">Imagen actual. Sube una nueva para reemplazarla.</span>
+                <div class="small texto-muted mb-2">Imágenes actuales. Marca las que quieras eliminar:</div>
+                <div class="d-flex flex-wrap gap-3">
+                    @foreach ($producto->imagenes as $imagen)
+                        <label class="position-relative">
+                            <img src="{{ Storage::disk('public')->url($imagen->ruta) }}" alt="Imagen actual" style="height: 90px; width: 120px; object-fit: cover; border-radius: 8px; border:1px solid var(--cf-border);">
+                            <span class="d-block small mt-1"><input type="checkbox" name="eliminar_imagenes[]" value="{{ $imagen->id }}"> Eliminar</span>
+                        </label>
+                    @endforeach
                 </div>
             </div>
         @endif

@@ -31,3 +31,4 @@
 [2026-12-07 22:33:00] local.INFO: Cierre de sesión {"usuario_id":3,"ip":"127.0.0.1","correo":"cliente@cazfixt.test"} 
 [2026-12-07 22:33:07] local.WARNING: Intento de acceso fallido {"usuario_id":null,"ip":"127.0.0.1","correo":"admin@cazfixt.test","motivo":"Credenciales inválidas"} 
 [2026-12-07 22:33:10] local.WARNING: Intento de acceso fallido {"usuario_id":null,"ip":"127.0.0.1","correo":"empleado@cazfixt.test","motivo":"Credenciales inválidas"} 
+[2026-12-08 10:00:30] local.WARNING: Intento de acceso fallido {"usuario_id":null,"ip":"127.0.0.1","correo":"admin@cazfixt.test","motivo":"Credenciales inválidas"} 

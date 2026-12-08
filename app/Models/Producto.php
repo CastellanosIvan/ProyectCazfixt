@@ -65,6 +65,11 @@ class Producto extends Model
         return $this->hasMany(Venta::class, 'producto_id');
     }
 
+    public function imagenes(): HasMany
+    {
+        return $this->hasMany(ProductoImagen::class, 'producto_id')->orderBy('orden')->orderBy('id');
+    }
+
     /**
      * hasManyThrough: compradores que han adquirido este producto.
      */
@@ -88,7 +93,24 @@ class Producto extends Model
 
     public function getImagenUrlAttribute(): ?string
     {
-        return $this->imagen ? Storage::disk('public')->url($this->imagen) : null;
+        $ruta = $this->relationLoaded('imagenes')
+            ? $this->imagenes->first()?->ruta
+            : ($this->imagen ?: $this->imagenes()->value('ruta'));
+
+        return $ruta ? Storage::disk('public')->url($ruta) : null;
+    }
+
+    public function getImagenesUrlsAttribute(): array
+    {
+        $rutas = $this->relationLoaded('imagenes')
+            ? $this->imagenes->pluck('ruta')->all()
+            : $this->imagenes()->pluck('ruta')->all();
+
+        if ($rutas === [] && $this->imagen) {
+            $rutas = [$this->imagen];
+        }
+
+        return array_map(fn (string $ruta): string => Storage::disk('public')->url($ruta), $rutas);
     }
 
     public function getSkuAttribute(): string
