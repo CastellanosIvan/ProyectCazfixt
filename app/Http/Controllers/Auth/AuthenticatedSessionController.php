@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Auth\LoginRequest;
 use App\Mail\CodigoVerificacionLogin;
 use App\Models\CodigoOtp;
 use App\Models\Usuario;
@@ -23,7 +24,7 @@ class AuthenticatedSessionController extends Controller
         return view('auth.login');
     }
 
-    public function store(\App\Http\Requests\Auth\LoginRequest $request): RedirectResponse
+    public function store(LoginRequest $request): RedirectResponse
     {
         $request->ensureIsNotRateLimited();
 
@@ -34,12 +35,10 @@ class AuthenticatedSessionController extends Controller
 
         if (! Auth::validate($credenciales)) {
             $request->hit();
-
             Bitacora::registrar('autenticacion', 'Intento de acceso fallido', [
                 'correo' => $credenciales['correo'],
                 'motivo' => 'Credenciales inválidas',
             ], 'warning');
-
             throw ValidationException::withMessages([
                 'correo' => 'Las credenciales no coinciden con nuestros registros. Verifica tu correo y contraseña.',
             ]);
@@ -68,7 +67,6 @@ class AuthenticatedSessionController extends Controller
                 'correo' => $usuario->correo,
                 'motivo' => $exception->getMessage(),
             ], 'error');
-
             throw ValidationException::withMessages([
                 'correo' => 'No pudimos enviar el código de verificación. Revisa la configuración del correo e inténtalo de nuevo.',
             ]);

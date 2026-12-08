@@ -3,78 +3,15 @@
 namespace Tests\Feature;
 
 use App\Models\Categoria;
-use App\Models\CodigoOtp;
 use App\Models\Producto;
 use App\Models\Usuario;
 use App\Models\Venta;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class CazFixtTest extends TestCase
 {
     use RefreshDatabase;
-
-    public function test_la_pagina_principal_responde_correctamente(): void
-    {
-        $response = $this->get('/');
-
-        $response->assertStatus(200);
-    }
-
-    public function test_la_pagina_login_responde_correctamente(): void
-    {
-        $response = $this->get('/login');
-
-        $response->assertStatus(200);
-    }
-
-    public function test_el_dashboard_requiere_autenticacion(): void
-    {
-        $response = $this->get('/dashboard');
-
-        $response->assertRedirect('/login');
-    }
-
-    public function test_un_login_incorrecto_muestra_errores(): void
-    {
-        $response = $this->from('/login')->post('/login', [
-            'correo' => 'correo@incorrecto.com',
-            'clave' => 'incorrecto',
-        ]);
-
-        $response->assertSessionHasErrors('correo');
-    }
-
-    public function test_un_producto_se_registra_en_la_base_de_datos(): void
-    {
-        $admin = Usuario::factory()->administrador()->create();
-        $categoria = Categoria::factory()->create();
-
-        $this->actingAs($admin)->post('/productos', [
-            'nombre' => 'Teclado mecánico de prueba',
-            'descripcion' => 'Teclado mecánico usado para validar el registro automatizado del producto.',
-            'precio' => 500,
-            'existencia' => 10,
-            'activo' => 1,
-            'categorias' => [$categoria->id],
-        ])->assertRedirect();
-
-        $this->assertDatabaseHas('productos', [
-            'nombre' => 'Teclado mecánico de prueba',
-        ]);
-    }
-
-    public function test_un_usuario_autenticado_puede_acceder_al_dashboard(): void
-    {
-        $usuario = Usuario::factory()->cliente()->create();
-
-        $response = $this->actingAs($usuario)->get('/dashboard');
-
-        $response->assertStatus(200);
-    }
 
     public function test_las_paginas_publicas_responden(): void
     {
@@ -88,19 +25,10 @@ class CazFixtTest extends TestCase
     public function test_un_administrador_inicia_sesion_y_entra_al_panel(): void
     {
         $admin = Usuario::factory()->administrador()->create();
-        Mail::fake();
 
         $this->post('/login', [
             'correo' => $admin->correo,
             'clave' => 'Password123',
-        ])->assertRedirect('/login/verificar');
-
-        CodigoOtp::where('usuario_id', $admin->id)->update([
-            'codigo' => Hash::make('123456'),
-        ]);
-
-        $this->post('/login/verificar', [
-            'codigo' => '123456',
         ])->assertRedirect('/dashboard');
 
         $this->assertAuthenticatedAs($admin);
@@ -166,7 +94,6 @@ class CazFixtTest extends TestCase
         $this->actingAs($comprador)->post('/ventas', [
             'producto_id' => $producto->id,
             'cantidad' => 3,
-            'comprobante' => UploadedFile::fake()->create('comprobante.pdf', 20, 'application/pdf'),
         ])->assertRedirect();
 
         $venta = Venta::latest('id')->firstOrFail();

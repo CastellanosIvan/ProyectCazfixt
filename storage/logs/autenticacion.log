@@ -32,3 +32,44 @@
 [2026-12-07 22:33:07] local.WARNING: Intento de acceso fallido {"usuario_id":null,"ip":"127.0.0.1","correo":"admin@cazfixt.test","motivo":"Credenciales inválidas"} 
 [2026-12-07 22:33:10] local.WARNING: Intento de acceso fallido {"usuario_id":null,"ip":"127.0.0.1","correo":"empleado@cazfixt.test","motivo":"Credenciales inválidas"} 
 [2026-12-08 10:00:30] local.WARNING: Intento de acceso fallido {"usuario_id":null,"ip":"127.0.0.1","correo":"admin@cazfixt.test","motivo":"Credenciales inválidas"} 
+[2026-12-08 13:28:56] local.ERROR: No se pudo enviar el código 2FA {"usuario_id":6,"ip":"127.0.0.1","correo":"admin@cazfixt.test","motivo":"Failed to authenticate on SMTP server with username \"tu-cuenta@gmail.com\" using the following authenticators: \"LOGIN\", \"PLAIN\", \"XOAUTH2\". Authenticator \"LOGIN\" returned \"Expected response code \"235\" but got code \"535\", with message \"535-5.7.8 Username and Password not accepted. For more information, go to
+
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials 586e51a60fabf-4f4c230c5cdsm362546fac.17 - gsmtp\".\". Authenticator \"PLAIN\" returned \"Expected response code \"235\" but got empty code.\". Authenticator \"XOAUTH2\" returned \"Expected response code \"235\" but got empty code.\"."} 
+[2026-12-08 13:39:39] local.ERROR: No se pudo enviar el código 2FA {"usuario_id":7,"ip":"127.0.0.1","correo":"empleado@cazfixt.test","motivo":"Failed to authenticate on SMTP server with username \"tu-cuenta@gmail.com\" using the following authenticators: \"LOGIN\", \"PLAIN\", \"XOAUTH2\". Authenticator \"LOGIN\" returned \"Expected response code \"235\" but got code \"535\", with message \"535-5.7.8 Username and Password not accepted. For more information, go to
+
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials 5614622812f47-57f9609521esm12106b6e.11 - gsmtp\".\". Authenticator \"PLAIN\" returned \"Expected response code \"235\" but got empty code.\". Authenticator \"XOAUTH2\" returned \"Expected response code \"235\" but got empty code.\"."} 
+[2026-12-08 13:39:43] local.ERROR: No se pudo enviar el código 2FA {"usuario_id":3,"ip":"127.0.0.1","correo":"cliente@cazfixt.test","motivo":"Failed to authenticate on SMTP server with username \"tu-cuenta@gmail.com\" using the following authenticators: \"LOGIN\", \"PLAIN\", \"XOAUTH2\". Authenticator \"LOGIN\" returned \"Expected response code \"235\" but got code \"535\", with message \"535-5.7.8 Username and Password not accepted. For more information, go to
+
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials 586e51a60fabf-4f4b41f1c74sm421236fac.0 - gsmtp\".\". Authenticator \"PLAIN\" returned \"Expected response code \"235\" but got empty code.\". Authenticator \"XOAUTH2\" returned \"Expected response code \"235\" but got empty code.\"."} 
+[2026-12-08 13:50:10] local.ERROR: No se pudo enviar el código 2FA {"usuario_id":1,"ip":"127.0.0.1","correo":"cazivannunez@gmail.com","motivo":"Failed to authenticate on SMTP server with username \"tu-cuenta@gmail.com\" using the following authenticators: \"LOGIN\", \"PLAIN\", \"XOAUTH2\". Authenticator \"LOGIN\" returned \"Expected response code \"235\" but got code \"535\", with message \"535-5.7.8 Username and Password not accepted. For more information, go to
+
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials 46e09a7af769-8643d952067sm34566a34.13 - gsmtp\".\". Authenticator \"PLAIN\" returned \"Expected response code \"235\" but got empty code.\". Authenticator \"XOAUTH2\" returned \"Expected response code \"235\" but got empty code.\"."} 
+[2026-12-08 13:50:21] local.ERROR: No se pudo enviar el código 2FA {"usuario_id":1,"ip":"127.0.0.1","correo":"cazivannunez@gmail.com","motivo":"Failed to authenticate on SMTP server with username \"tu-cuenta@gmail.com\" using the following authenticators: \"LOGIN\", \"PLAIN\", \"XOAUTH2\". Authenticator \"LOGIN\" returned \"Expected response code \"235\" but got code \"535\", with message \"535-5.7.8 Username and Password not accepted. For more information, go to
+
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials 46e09a7af769-8643d965b9asm31710a34.14 - gsmtp\".\". Authenticator \"PLAIN\" returned \"Expected response code \"235\" but got empty code.\". Authenticator \"XOAUTH2\" returned \"Expected response code \"235\" but got empty code.\"."} 
+[2026-12-08 13:50:29] local.ERROR: No se pudo enviar el código 2FA {"usuario_id":6,"ip":"127.0.0.1","correo":"admin@cazfixt.test","motivo":"Failed to authenticate on SMTP server with username \"tu-cuenta@gmail.com\" using the following authenticators: \"LOGIN\", \"PLAIN\", \"XOAUTH2\". Authenticator \"LOGIN\" returned \"Expected response code \"235\" but got code \"535\", with message \"535-5.7.8 Username and Password not accepted. For more information, go to
+
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials 5614622812f47-57f9609521esm32469b6e.11 - gsmtp\".\". Authenticator \"PLAIN\" returned \"Expected response code \"235\" but got empty code.\". Authenticator \"XOAUTH2\" returned \"Expected response code \"235\" but got empty code.\"."} 
+[2026-12-08 13:50:53] local.ERROR: No se pudo enviar el código 2FA {"usuario_id":1,"ip":"127.0.0.1","correo":"cazivannunez@gmail.com","motivo":"Failed to authenticate on SMTP server with username \"tu-cuenta@gmail.com\" using the following authenticators: \"LOGIN\", \"PLAIN\", \"XOAUTH2\". Authenticator \"LOGIN\" returned \"Expected response code \"235\" but got code \"535\", with message \"535-5.7.8 Username and Password not accepted. For more information, go to
+
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials 006d021491bc7-71c2ab45d84sm263518eaf.1 - gsmtp\".\". Authenticator \"PLAIN\" returned \"Expected response code \"235\" but got empty code.\". Authenticator \"XOAUTH2\" returned \"Expected response code \"235\" but got empty code.\"."} 
+[2026-12-08 14:08:23] local.ERROR: No se pudo enviar el código 2FA {"usuario_id":1,"ip":"127.0.0.1","correo":"cazivannunez@gmail.com","motivo":"Expected response code \"250\" but got code \"530\", with message \"530-5.7.0 Authentication Required. For more information, go to
+
+530 5.7.0  https://support.google.com/accounts/troubleshooter/2402620. 586e51a60fabf-4f4b9e7af03sm440318fac.2 - gsmtp\"."} 
+[2026-12-08 14:15:45] local.INFO: Login exitoso {"usuario_id":1,"ip":"127.0.0.1","correo":"cazivannunez@gmail.com","rol":"administrador"} 
+[2026-12-08 14:16:28] local.INFO: Cierre de sesión {"usuario_id":1,"ip":"127.0.0.1","correo":"cazivannunez@gmail.com"} 
+[2026-12-08 14:16:35] local.INFO: Login exitoso {"usuario_id":7,"ip":"127.0.0.1","correo":"empleado@cazfixt.test","rol":"empleado"} 
+[2026-12-08 14:16:38] local.INFO: Cierre de sesión {"usuario_id":7,"ip":"127.0.0.1","correo":"empleado@cazfixt.test"} 
+[2026-12-08 14:16:44] local.INFO: Login exitoso {"usuario_id":3,"ip":"127.0.0.1","correo":"cliente@cazfixt.test","rol":"cliente"} 
+[2026-12-08 14:16:52] local.INFO: Cierre de sesión {"usuario_id":3,"ip":"127.0.0.1","correo":"cliente@cazfixt.test"} 
+[2026-12-08 14:16:58] local.INFO: Login exitoso {"usuario_id":6,"ip":"127.0.0.1","correo":"admin@cazfixt.test","rol":"administrador"} 
+[2026-12-08 14:31:00] local.INFO: Cierre de sesión {"usuario_id":6,"ip":"127.0.0.1","correo":"admin@cazfixt.test"} 
+[2026-12-08 14:31:20] local.INFO: Código 2FA enviado {"usuario_id":1,"ip":"127.0.0.1","correo":"cazivannunez@gmail.com"} 
+[2026-12-08 14:32:01] local.INFO: Login exitoso con 2FA {"usuario_id":1,"ip":"127.0.0.1","correo":"cazivannunez@gmail.com","rol":"administrador"} 
+[2026-12-08 14:32:08] local.INFO: Cierre de sesión {"usuario_id":1,"ip":"127.0.0.1","correo":"cazivannunez@gmail.com"} 
+[2026-12-08 14:32:14] local.INFO: Código 2FA enviado {"usuario_id":6,"ip":"127.0.0.1","correo":"admin@cazfixt.test"} 
+[2026-12-08 14:32:49] local.INFO: Código 2FA enviado {"usuario_id":2,"ip":"127.0.0.1","correo":"castellanosivan53@gmail.com"} 
+[2026-12-08 14:33:11] local.INFO: Login exitoso con 2FA {"usuario_id":2,"ip":"127.0.0.1","correo":"castellanosivan53@gmail.com","rol":"empleado"} 
+[2026-12-08 14:33:17] local.INFO: Cierre de sesión {"usuario_id":2,"ip":"127.0.0.1","correo":"castellanosivan53@gmail.com"} 
+[2026-12-08 14:33:36] local.INFO: Código 2FA enviado {"usuario_id":1,"ip":"127.0.0.1","correo":"cazivannunez@gmail.com"} 
+[2026-12-08 14:35:33] local.INFO: Login exitoso con 2FA {"usuario_id":1,"ip":"127.0.0.1","correo":"cazivannunez@gmail.com","rol":"administrador"} 
