@@ -1,0 +1,6 @@
+[2026-12-07 21:01:11] local.INFO: Venta registrada {"usuario_id":3,"ip":"127.0.0.1","venta_id":25,"producto_id":7,"producto_nombre":"Flex de Interconexión Main a Sub-Board Xiaomi Poco X3 Pro","cantidad":1,"total":180.0,"cliente_id":3,"vendedor_id":1} 
+[2026-12-07 21:14:13] local.INFO: Compra múltiple registrada {"usuario_id":3,"ip":"127.0.0.1","venta_id":26,"cliente_id":3,"total":650.0} 
+[2026-12-07 21:14:13] local.INFO: Compra múltiple registrada {"usuario_id":3,"ip":"127.0.0.1","venta_id":27,"cliente_id":3,"total":190.0} 
+[2026-12-07 21:16:07] local.INFO: Compra múltiple registrada {"usuario_id":3,"ip":"127.0.0.1","venta_id":28,"cliente_id":3,"total":1080.0} 
+[2026-12-07 21:16:07] local.INFO: Compra múltiple registrada {"usuario_id":3,"ip":"127.0.0.1","venta_id":29,"cliente_id":3,"total":220.0} 
+[2026-12-07 21:17:08] local.INFO: Compra múltiple registrada {"usuario_id":3,"ip":"127.0.0.1","venta_id":30,"cliente_id":3,"total":680.0} 

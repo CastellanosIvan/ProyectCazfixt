@@ -1,0 +1,256 @@
+[2026-12-07 00:37:29] local.ERROR: The C:\Users\caste\Downloads\cazfixt\bootstrap\cache directory must be present and writable. {"exception":"[object] (Exception(code: 0): The C:\\Users\\caste\\Downloads\\cazfixt\\bootstrap\\cache directory must be present and writable. at C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/PackageManifest.php:179)
+[stacktrace]
+#0 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/PackageManifest.php(132): Illuminate/Foundation/PackageManifest->write(Array)
+#1 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/PackageManifest.php(108): Illuminate/Foundation/PackageManifest->build()
+#2 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/PackageManifest.php(91): Illuminate/Foundation/PackageManifest->getManifest()
+#3 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/PackageManifest.php(80): Illuminate/Foundation/PackageManifest->config('aliases')
+#4 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/RegisterFacades.php(26): Illuminate/Foundation/PackageManifest->aliases()
+#5 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(342): Illuminate/Foundation/Bootstrap/RegisterFacades->bootstrap(Object(Illuminate/Foundation/Application))
+#6 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(507): Illuminate/Foundation/Application->bootstrapWith(Array)
+#7 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Illuminate/Foundation/Console/Kernel->bootstrap()
+#8 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#9 C:/Users/caste/Downloads/cazfixt/artisan(13): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#10 {main}
+"} 
+[2026-12-07 00:37:57] local.ERROR: The C:\Users\caste\Downloads\cazfixt\bootstrap\cache directory must be present and writable. {"exception":"[object] (Exception(code: 0): The C:\\Users\\caste\\Downloads\\cazfixt\\bootstrap\\cache directory must be present and writable. at C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/PackageManifest.php:179)
+[stacktrace]
+#0 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/PackageManifest.php(132): Illuminate/Foundation/PackageManifest->write(Array)
+#1 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/PackageManifest.php(108): Illuminate/Foundation/PackageManifest->build()
+#2 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/PackageManifest.php(91): Illuminate/Foundation/PackageManifest->getManifest()
+#3 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/PackageManifest.php(80): Illuminate/Foundation/PackageManifest->config('aliases')
+#4 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/RegisterFacades.php(26): Illuminate/Foundation/PackageManifest->aliases()
+#5 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(342): Illuminate/Foundation/Bootstrap/RegisterFacades->bootstrap(Object(Illuminate/Foundation/Application))
+#6 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(507): Illuminate/Foundation/Application->bootstrapWith(Array)
+#7 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Illuminate/Foundation/Console/Kernel->bootstrap()
+#8 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#9 C:/Users/caste/Downloads/cazfixt/artisan(13): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#10 {main}
+"} 
+[2026-12-07 00:38:18] local.ERROR: The C:\Users\caste\Downloads\cazfixt\bootstrap\cache directory must be present and writable. {"exception":"[object] (Exception(code: 0): The C:\\Users\\caste\\Downloads\\cazfixt\\bootstrap\\cache directory must be present and writable. at C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/PackageManifest.php:179)
+[stacktrace]
+#0 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/PackageManifest.php(132): Illuminate/Foundation/PackageManifest->write(Array)
+#1 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/PackageManifest.php(108): Illuminate/Foundation/PackageManifest->build()
+#2 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/PackageManifest.php(91): Illuminate/Foundation/PackageManifest->getManifest()
+#3 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/PackageManifest.php(80): Illuminate/Foundation/PackageManifest->config('aliases')
+#4 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/RegisterFacades.php(26): Illuminate/Foundation/PackageManifest->aliases()
+#5 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(342): Illuminate/Foundation/Bootstrap/RegisterFacades->bootstrap(Object(Illuminate/Foundation/Application))
+#6 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(507): Illuminate/Foundation/Application->bootstrapWith(Array)
+#7 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Illuminate/Foundation/Console/Kernel->bootstrap()
+#8 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#9 C:/Users/caste/Downloads/cazfixt/artisan(13): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#10 {main}
+"} 
+[2026-12-07 00:39:00] local.ERROR: The C:\Users\caste\Downloads\cazfixt\bootstrap\cache directory must be present and writable. {"exception":"[object] (Exception(code: 0): The C:\\Users\\caste\\Downloads\\cazfixt\\bootstrap\\cache directory must be present and writable. at C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/ProviderRepository.php:188)
+[stacktrace]
+#0 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/ProviderRepository.php(163): Illuminate/Foundation/ProviderRepository->writeManifest(Array)
+#1 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/ProviderRepository.php(61): Illuminate/Foundation/ProviderRepository->compileManifest(Array)
+#2 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(871): Illuminate/Foundation/ProviderRepository->load(Array)
+#3 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/RegisterProviders.php(37): Illuminate/Foundation/Application->registerConfiguredProviders()
+#4 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(342): Illuminate/Foundation/Bootstrap/RegisterProviders->bootstrap(Object(Illuminate/Foundation/Application))
+#5 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(507): Illuminate/Foundation/Application->bootstrapWith(Array)
+#6 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Illuminate/Foundation/Console/Kernel->bootstrap()
+#7 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#8 C:/Users/caste/Downloads/cazfixt/artisan(13): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#9 {main}
+"} 
+[2026-12-07 00:39:04] local.ERROR: The C:\Users\caste\Downloads\cazfixt\bootstrap\cache directory must be present and writable. {"exception":"[object] (Exception(code: 0): The C:\\Users\\caste\\Downloads\\cazfixt\\bootstrap\\cache directory must be present and writable. at C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/ProviderRepository.php:188)
+[stacktrace]
+#0 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/ProviderRepository.php(163): Illuminate/Foundation/ProviderRepository->writeManifest(Array)
+#1 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/ProviderRepository.php(61): Illuminate/Foundation/ProviderRepository->compileManifest(Array)
+#2 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(871): Illuminate/Foundation/ProviderRepository->load(Array)
+#3 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/RegisterProviders.php(37): Illuminate/Foundation/Application->registerConfiguredProviders()
+#4 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(342): Illuminate/Foundation/Bootstrap/RegisterProviders->bootstrap(Object(Illuminate/Foundation/Application))
+#5 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(507): Illuminate/Foundation/Application->bootstrapWith(Array)
+#6 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Illuminate/Foundation/Console/Kernel->bootstrap()
+#7 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#8 C:/Users/caste/Downloads/cazfixt/artisan(13): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#9 {main}
+"} 
+[2026-12-07 00:39:04] local.ERROR: The C:\Users\caste\Downloads\cazfixt\bootstrap\cache directory must be present and writable. {"exception":"[object] (Exception(code: 0): The C:\\Users\\caste\\Downloads\\cazfixt\\bootstrap\\cache directory must be present and writable. at C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/ProviderRepository.php:188)
+[stacktrace]
+#0 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/ProviderRepository.php(163): Illuminate/Foundation/ProviderRepository->writeManifest(Array)
+#1 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/ProviderRepository.php(61): Illuminate/Foundation/ProviderRepository->compileManifest(Array)
+#2 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(871): Illuminate/Foundation/ProviderRepository->load(Array)
+#3 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/RegisterProviders.php(37): Illuminate/Foundation/Application->registerConfiguredProviders()
+#4 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(342): Illuminate/Foundation/Bootstrap/RegisterProviders->bootstrap(Object(Illuminate/Foundation/Application))
+#5 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(507): Illuminate/Foundation/Application->bootstrapWith(Array)
+#6 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Illuminate/Foundation/Console/Kernel->bootstrap()
+#7 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#8 C:/Users/caste/Downloads/cazfixt/artisan(13): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#9 {main}
+"} 
+[2026-12-07 20:48:23] local.ERROR: Call to a member function getStatusCode() on null {"exception":"[object] (Error(code: 0): Call to a member function getStatusCode() on null at C:/Users/caste/AppData/Local/Packages/ManusAI.Manus_vajzd2mq3s8wj/AC/#!sandbox.{31d4fc18-7595-4ddf-b4aa-66bf6fd36b44}/Temp/cazfixt-request-2e3805ac-c4b0-4373-8f10-02f48b20cc20.php:6)
+[stacktrace]
+#0 {main}
+"} 
+[2026-12-07 20:48:24] local.ERROR: Call to a member function getStatusCode() on null {"exception":"[object] (Error(code: 0): Call to a member function getStatusCode() on null at C:/Users/caste/AppData/Local/Packages/ManusAI.Manus_vajzd2mq3s8wj/AC/#!sandbox.{31d4fc18-7595-4ddf-b4aa-66bf6fd36b44}/Temp/cazfixt-request-e9360ddb-15fb-49a0-8508-4580f4213e73.php:6)
+[stacktrace]
+#0 {main}
+"} 
+[2026-12-07 20:48:25] local.ERROR: Call to a member function getStatusCode() on null {"exception":"[object] (Error(code: 0): Call to a member function getStatusCode() on null at C:/Users/caste/AppData/Local/Packages/ManusAI.Manus_vajzd2mq3s8wj/AC/#!sandbox.{31d4fc18-7595-4ddf-b4aa-66bf6fd36b44}/Temp/cazfixt-request-d016e87d-c4c1-4c3b-88f1-e1f8ab938d27.php:6)
+[stacktrace]
+#0 {main}
+"} 
+[2026-12-07 20:48:25] local.ERROR: Call to a member function getStatusCode() on null {"exception":"[object] (Error(code: 0): Call to a member function getStatusCode() on null at C:/Users/caste/AppData/Local/Packages/ManusAI.Manus_vajzd2mq3s8wj/AC/#!sandbox.{31d4fc18-7595-4ddf-b4aa-66bf6fd36b44}/Temp/cazfixt-request-f5c64c5c-0421-410a-a18d-d2763e8900cf.php:6)
+[stacktrace]
+#0 {main}
+"} 
+[2026-12-07 20:48:26] local.ERROR: Call to a member function getStatusCode() on null {"exception":"[object] (Error(code: 0): Call to a member function getStatusCode() on null at C:/Users/caste/AppData/Local/Packages/ManusAI.Manus_vajzd2mq3s8wj/AC/#!sandbox.{31d4fc18-7595-4ddf-b4aa-66bf6fd36b44}/Temp/cazfixt-request-c7d1f8bc-fdeb-4e0f-9ccc-e08fe2444679.php:6)
+[stacktrace]
+#0 {main}
+"} 
+[2026-12-07 21:10:35] local.ERROR: Writing to directory C:/Users/caste/AppData/Roaming/PsySH is not allowed. {"exception":"[object] (ErrorException(code: 0): Writing to directory C:/Users/caste/AppData/Roaming/PsySH is not allowed. at C:/Users/caste/Downloads/cazfixt/vendor/psy/psysh/src/ConfigPaths.php:456)
+[stacktrace]
+#0 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(258): Illuminate/Foundation/Bootstrap/HandleExceptions->handleError(1024, 'Writing to dire...', 'C://Users//caste//...', 456)
+#1 [internal function]: Illuminate/Foundation/Bootstrap/HandleExceptions->Illuminate/Foundation/Bootstrap/{closure}(1024, 'Writing to dire...', 'C://Users//caste//...', 456)
+#2 C:/Users/caste/Downloads/cazfixt/vendor/psy/psysh/src/ConfigPaths.php(456): trigger_error('Writing to dire...', 1024)
+#3 C:/Users/caste/Downloads/cazfixt/vendor/psy/psysh/src/ConfigPaths.php(485): Psy/ConfigPaths::ensureDir('C:/Users/caste/...')
+#4 C:/Users/caste/Downloads/cazfixt/vendor/psy/psysh/src/Configuration.php(1068): Psy/ConfigPaths::touchFileWithMkdir('C:/Users/caste/...')
+#5 C:/Users/caste/Downloads/cazfixt/vendor/psy/psysh/src/Configuration.php(1108): Psy/Configuration->setHistoryFile('C:/Users/caste/...')
+#6 C:/Users/caste/Downloads/cazfixt/vendor/psy/psysh/src/Configuration.php(1285): Psy/Configuration->getHistoryFile()
+#7 C:/Users/caste/Downloads/cazfixt/vendor/psy/psysh/src/Shell.php(192): Psy/Configuration->getReadline()
+#8 C:/Users/caste/Downloads/cazfixt/vendor/psy/psysh/src/Shell.php(2213): Psy/Shell->boot()
+#9 C:/Users/caste/Downloads/cazfixt/vendor/laravel/tinker/src/Console/TinkerCommand.php(77): Psy/Shell->execute('//=App////Models////...')
+#10 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Laravel/Tinker/Console/TinkerCommand->handle()
+#11 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#12 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(95): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#13 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#14 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Container/Container.php(696): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#15 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Console/Command.php(213): Illuminate/Container/Container->call(Array)
+#16 C:/Users/caste/Downloads/cazfixt/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#17 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Console/Command.php(182): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#18 C:/Users/caste/Downloads/cazfixt/vendor/symfony/console/Application.php(1127): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#19 C:/Users/caste/Downloads/cazfixt/vendor/symfony/console/Application.php(357): Symfony/Component/Console/Application->doRunCommand(Object(Laravel/Tinker/Console/TinkerCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#20 C:/Users/caste/Downloads/cazfixt/vendor/symfony/console/Application.php(196): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#21 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(202): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#22 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#23 C:/Users/caste/Downloads/cazfixt/artisan(13): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#24 {main}
+"} 
+[2026-12-07 21:12:34] local.ERROR: The "--columns" option does not exist. {"exception":"[object] (Symfony\\Component\\Console\\Exception\\RuntimeException(code: 0): The \"--columns\" option does not exist. at C:/Users/caste/Downloads/cazfixt/vendor/symfony/console/Input/ArgvInput.php:226)
+[stacktrace]
+#0 C:/Users/caste/Downloads/cazfixt/vendor/symfony/console/Input/ArgvInput.php(153): Symfony/Component/Console/Input/ArgvInput->addLongOption('columns', 'method,uri,name...')
+#1 C:/Users/caste/Downloads/cazfixt/vendor/symfony/console/Input/ArgvInput.php(88): Symfony/Component/Console/Input/ArgvInput->parseLongOption('--columns=metho...')
+#2 C:/Users/caste/Downloads/cazfixt/vendor/symfony/console/Input/ArgvInput.php(77): Symfony/Component/Console/Input/ArgvInput->parseToken('--columns=metho...', true)
+#3 C:/Users/caste/Downloads/cazfixt/vendor/symfony/console/Input/Input.php(53): Symfony/Component/Console/Input/ArgvInput->parse()
+#4 C:/Users/caste/Downloads/cazfixt/vendor/symfony/console/Command/Command.php(295): Symfony/Component/Console/Input/Input->bind(Object(Symfony/Component/Console/Input/InputDefinition))
+#5 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Console/Command.php(182): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#6 C:/Users/caste/Downloads/cazfixt/vendor/symfony/console/Application.php(1127): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#7 C:/Users/caste/Downloads/cazfixt/vendor/symfony/console/Application.php(357): Symfony/Component/Console/Application->doRunCommand(Object(Illuminate/Foundation/Console/RouteListCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#8 C:/Users/caste/Downloads/cazfixt/vendor/symfony/console/Application.php(196): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#9 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(202): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#10 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#11 C:/Users/caste/Downloads/cazfixt/artisan(13): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#12 {main}
+"} 
+[2026-12-07 22:16:52] local.ERROR: Writing to directory C:/Users/caste/AppData/Roaming/PsySH is not allowed. {"exception":"[object] (ErrorException(code: 0): Writing to directory C:/Users/caste/AppData/Roaming/PsySH is not allowed. at C:/Users/caste/Downloads/cazfixt/vendor/psy/psysh/src/ConfigPaths.php:456)
+[stacktrace]
+#0 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(258): Illuminate/Foundation/Bootstrap/HandleExceptions->handleError(1024, 'Writing to dire...', 'C://Users//caste//...', 456)
+#1 [internal function]: Illuminate/Foundation/Bootstrap/HandleExceptions->Illuminate/Foundation/Bootstrap/{closure}(1024, 'Writing to dire...', 'C://Users//caste//...', 456)
+#2 C:/Users/caste/Downloads/cazfixt/vendor/psy/psysh/src/ConfigPaths.php(456): trigger_error('Writing to dire...', 1024)
+#3 C:/Users/caste/Downloads/cazfixt/vendor/psy/psysh/src/ConfigPaths.php(485): Psy/ConfigPaths::ensureDir('C:/Users/caste/...')
+#4 C:/Users/caste/Downloads/cazfixt/vendor/psy/psysh/src/Configuration.php(1068): Psy/ConfigPaths::touchFileWithMkdir('C:/Users/caste/...')
+#5 C:/Users/caste/Downloads/cazfixt/vendor/psy/psysh/src/Configuration.php(1108): Psy/Configuration->setHistoryFile('C:/Users/caste/...')
+#6 C:/Users/caste/Downloads/cazfixt/vendor/psy/psysh/src/Configuration.php(1285): Psy/Configuration->getHistoryFile()
+#7 C:/Users/caste/Downloads/cazfixt/vendor/psy/psysh/src/Shell.php(192): Psy/Configuration->getReadline()
+#8 C:/Users/caste/Downloads/cazfixt/vendor/psy/psysh/src/Shell.php(2213): Psy/Shell->boot()
+#9 C:/Users/caste/Downloads/cazfixt/vendor/laravel/tinker/src/Console/TinkerCommand.php(77): Psy/Shell->execute('Illuminate//Supp...')
+#10 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Laravel/Tinker/Console/TinkerCommand->handle()
+#11 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#12 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(95): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#13 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#14 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Container/Container.php(696): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#15 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Console/Command.php(213): Illuminate/Container/Container->call(Array)
+#16 C:/Users/caste/Downloads/cazfixt/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#17 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Console/Command.php(182): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#18 C:/Users/caste/Downloads/cazfixt/vendor/symfony/console/Application.php(1127): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#19 C:/Users/caste/Downloads/cazfixt/vendor/symfony/console/Application.php(357): Symfony/Component/Console/Application->doRunCommand(Object(Laravel/Tinker/Console/TinkerCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#20 C:/Users/caste/Downloads/cazfixt/vendor/symfony/console/Application.php(196): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#21 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(202): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#22 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#23 C:/Users/caste/Downloads/cazfixt/artisan(13): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#24 {main}
+"} 
+[2026-12-07 22:16:59] local.ERROR: Connection could not be established with host "smtp.gmail.com:587": stream_socket_client(): php_network_getaddresses: getaddrinfo for smtp.gmail.com failed: Host desconocido.  {"exception":"[object] (Symfony\\Component\\Mailer\\Exception\\TransportException(code: 0): Connection could not be established with host \"smtp.gmail.com:587\": stream_socket_client(): php_network_getaddresses: getaddrinfo for smtp.gmail.com failed: Host desconocido.  at C:/Users/caste/Downloads/cazfixt/vendor/symfony/mailer/Transport/Smtp/Stream/SocketStream.php:154)
+[stacktrace]
+#0 [internal function]: Symfony/Component/Mailer/Transport/Smtp/Stream/SocketStream->Symfony/Component/Mailer/Transport/Smtp/Stream/{closure}(2, 'stream_socket_c...', 'C://Users//caste//...', 157)
+#1 C:/Users/caste/Downloads/cazfixt/vendor/symfony/mailer/Transport/Smtp/Stream/SocketStream.php(157): stream_socket_client('smtp.gmail.com:...', 0, '', 60.0, 4, Resource id #514)
+#2 C:/Users/caste/Downloads/cazfixt/vendor/symfony/mailer/Transport/Smtp/SmtpTransport.php(284): Symfony/Component/Mailer/Transport/Smtp/Stream/SocketStream->initialize()
+#3 C:/Users/caste/Downloads/cazfixt/vendor/symfony/mailer/Transport/Smtp/SmtpTransport.php(216): Symfony/Component/Mailer/Transport/Smtp/SmtpTransport->start()
+#4 C:/Users/caste/Downloads/cazfixt/vendor/symfony/mailer/Transport/AbstractTransport.php(69): Symfony/Component/Mailer/Transport/Smtp/SmtpTransport->doSend(Object(Symfony/Component/Mailer/SentMessage))
+#5 C:/Users/caste/Downloads/cazfixt/vendor/symfony/mailer/Transport/Smtp/SmtpTransport.php(142): Symfony/Component/Mailer/Transport/AbstractTransport->send(Object(Symfony/Component/Mime/Email), Object(Symfony/Component/Mailer/DelayedEnvelope))
+#6 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Mail/Mailer.php(585): Symfony/Component/Mailer/Transport/Smtp/SmtpTransport->send(Object(Symfony/Component/Mime/Email), Object(Symfony/Component/Mailer/DelayedEnvelope))
+#7 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Mail/Mailer.php(332): Illuminate/Mail/Mailer->sendSymfonyMessage(Object(Symfony/Component/Mime/Email))
+#8 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Mail/Mailer.php(224): Illuminate/Mail/Mailer->send(NULL, Array, Object(Closure))
+#9 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Mail/MailManager.php(622): Illuminate/Mail/Mailer->raw('Prueba t/xC3/xA9cnica...', Object(Closure))
+#10 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php(361): Illuminate/Mail/MailManager->__call('raw', Array)
+#11 C:/Users/caste/AppData/Local/Packages/ManusAI.Manus_vajzd2mq3s8wj/AC/#!sandbox.{e5158073-e1ad-4f11-99fd-ef9c3bc505b9}/Temp/.php(5): Illuminate/Support/Facades/Facade::__callStatic('raw', Array)
+#12 {main}
+"} 
+[2026-12-07 22:17:30] local.ERROR: Undefined variable $message (View: C:\Users\caste\Downloads\cazfixt\resources\views\emails\layout.blade.php) (View: C:\Users\caste\Downloads\cazfixt\resources\views\emails\layout.blade.php) {"exception":"[object] (Illuminate\\View\\ViewException(code: 0): Undefined variable $message (View: C:\\Users\\caste\\Downloads\\cazfixt\\resources\\views\\emails\\layout.blade.php) (View: C:\\Users\\caste\\Downloads\\cazfixt\\resources\\views\\emails\\layout.blade.php) at C:/Users/caste/Downloads/cazfixt/storage/framework/views/59667980a8c965f4d8b68323159660ff.php:12)
+[stacktrace]
+#0 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/Engines/PhpEngine.php(60): Illuminate/View/Engines/CompilerEngine->handleViewException(Object(Illuminate/View/ViewException), 0)
+#1 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/Engines/CompilerEngine.php(75): Illuminate/View/Engines/PhpEngine->evaluatePath('C://Users//caste//...', Array)
+#2 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/View.php(209): Illuminate/View/Engines/CompilerEngine->get('C://Users//caste//...', Array)
+#3 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/View.php(192): Illuminate/View/View->getContents()
+#4 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/View.php(161): Illuminate/View/View->renderContents()
+#5 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Mail/Mailer.php(445): Illuminate/View/View->render()
+#6 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Mail/Mailer.php(257): Illuminate/Mail/Mailer->renderView('emails.codigo-v...', Array)
+#7 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Mail/Mailable.php(284): Illuminate/Mail/Mailer->render('emails.codigo-v...', Array)
+#8 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Support/Traits/Localizable.php(19): Illuminate/Mail/Mailable->Illuminate/Mail/{closure}()
+#9 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Mail/Mailable.php(281): Illuminate/Mail/Mailable->withLocale(NULL, Object(Closure))
+#10 C:/Users/caste/AppData/Local/Packages/ManusAI.Manus_vajzd2mq3s8wj/AC/#!sandbox.{96e6747f-54b7-4a0a-a380-65b6f941680a}/Temp/.php(6): Illuminate/Mail/Mailable->render()
+#11 {main}
+
+[previous exception] [object] (Illuminate\\View\\ViewException(code: 0): Undefined variable $message (View: C:\\Users\\caste\\Downloads\\cazfixt\\resources\\views\\emails\\layout.blade.php) at C:/Users/caste/Downloads/cazfixt/storage/framework/views/59667980a8c965f4d8b68323159660ff.php:12)
+[stacktrace]
+#0 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/Engines/PhpEngine.php(60): Illuminate/View/Engines/CompilerEngine->handleViewException(Object(ErrorException), 1)
+#1 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/Engines/CompilerEngine.php(75): Illuminate/View/Engines/PhpEngine->evaluatePath('C://Users//caste//...', Array)
+#2 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/View.php(209): Illuminate/View/Engines/CompilerEngine->get('C://Users//caste//...', Array)
+#3 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/View.php(192): Illuminate/View/View->getContents()
+#4 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/View.php(161): Illuminate/View/View->renderContents()
+#5 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/Concerns/ManagesComponents.php(103): Illuminate/View/View->render()
+#6 C:/Users/caste/Downloads/cazfixt/storage/framework/views/a7a7fb3409ecaa33da671444c6ea381b.php(9): Illuminate/View/Factory->renderComponent()
+#7 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Filesystem/Filesystem.php(123): require('C://Users//caste//...')
+#8 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Filesystem/Filesystem.php(124): Illuminate/Filesystem/Filesystem::Illuminate/Filesystem/{closure}()
+#9 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/Engines/PhpEngine.php(58): Illuminate/Filesystem/Filesystem->getRequire('C://Users//caste//...', Array)
+#10 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/Engines/CompilerEngine.php(75): Illuminate/View/Engines/PhpEngine->evaluatePath('C://Users//caste//...', Array)
+#11 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/View.php(209): Illuminate/View/Engines/CompilerEngine->get('C://Users//caste//...', Array)
+#12 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/View.php(192): Illuminate/View/View->getContents()
+#13 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/View.php(161): Illuminate/View/View->renderContents()
+#14 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Mail/Mailer.php(445): Illuminate/View/View->render()
+#15 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Mail/Mailer.php(257): Illuminate/Mail/Mailer->renderView('emails.codigo-v...', Array)
+#16 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Mail/Mailable.php(284): Illuminate/Mail/Mailer->render('emails.codigo-v...', Array)
+#17 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Support/Traits/Localizable.php(19): Illuminate/Mail/Mailable->Illuminate/Mail/{closure}()
+#18 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Mail/Mailable.php(281): Illuminate/Mail/Mailable->withLocale(NULL, Object(Closure))
+#19 C:/Users/caste/AppData/Local/Packages/ManusAI.Manus_vajzd2mq3s8wj/AC/#!sandbox.{96e6747f-54b7-4a0a-a380-65b6f941680a}/Temp/.php(6): Illuminate/Mail/Mailable->render()
+#20 {main}
+
+[previous exception] [object] (ErrorException(code: 0): Undefined variable $message at C:/Users/caste/Downloads/cazfixt/storage/framework/views/59667980a8c965f4d8b68323159660ff.php:12)
+[stacktrace]
+#0 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(258): Illuminate/Foundation/Bootstrap/HandleExceptions->handleError(2, 'Undefined varia...', 'C://Users//caste//...', 12)
+#1 C:/Users/caste/Downloads/cazfixt/storage/framework/views/59667980a8c965f4d8b68323159660ff.php(12): Illuminate/Foundation/Bootstrap/HandleExceptions->Illuminate/Foundation/Bootstrap/{closure}(2, 'Undefined varia...', 'C://Users//caste//...', 12)
+#2 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Filesystem/Filesystem.php(123): require('C://Users//caste//...')
+#3 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Filesystem/Filesystem.php(124): Illuminate/Filesystem/Filesystem::Illuminate/Filesystem/{closure}()
+#4 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/Engines/PhpEngine.php(58): Illuminate/Filesystem/Filesystem->getRequire('C://Users//caste//...', Array)
+#5 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/Engines/CompilerEngine.php(75): Illuminate/View/Engines/PhpEngine->evaluatePath('C://Users//caste//...', Array)
+#6 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/View.php(209): Illuminate/View/Engines/CompilerEngine->get('C://Users//caste//...', Array)
+#7 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/View.php(192): Illuminate/View/View->getContents()
+#8 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/View.php(161): Illuminate/View/View->renderContents()
+#9 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/Concerns/ManagesComponents.php(103): Illuminate/View/View->render()
+#10 C:/Users/caste/Downloads/cazfixt/storage/framework/views/a7a7fb3409ecaa33da671444c6ea381b.php(9): Illuminate/View/Factory->renderComponent()
+#11 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Filesystem/Filesystem.php(123): require('C://Users//caste//...')
+#12 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Filesystem/Filesystem.php(124): Illuminate/Filesystem/Filesystem::Illuminate/Filesystem/{closure}()
+#13 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/Engines/PhpEngine.php(58): Illuminate/Filesystem/Filesystem->getRequire('C://Users//caste//...', Array)
+#14 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/Engines/CompilerEngine.php(75): Illuminate/View/Engines/PhpEngine->evaluatePath('C://Users//caste//...', Array)
+#15 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/View.php(209): Illuminate/View/Engines/CompilerEngine->get('C://Users//caste//...', Array)
+#16 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/View.php(192): Illuminate/View/View->getContents()
+#17 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/View/View.php(161): Illuminate/View/View->renderContents()
+#18 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Mail/Mailer.php(445): Illuminate/View/View->render()
+#19 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Mail/Mailer.php(257): Illuminate/Mail/Mailer->renderView('emails.codigo-v...', Array)
+#20 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Mail/Mailable.php(284): Illuminate/Mail/Mailer->render('emails.codigo-v...', Array)
+#21 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Support/Traits/Localizable.php(19): Illuminate/Mail/Mailable->Illuminate/Mail/{closure}()
+#22 C:/Users/caste/Downloads/cazfixt/vendor/laravel/framework/src/Illuminate/Mail/Mailable.php(281): Illuminate/Mail/Mailable->withLocale(NULL, Object(Closure))
+#23 C:/Users/caste/AppData/Local/Packages/ManusAI.Manus_vajzd2mq3s8wj/AC/#!sandbox.{96e6747f-54b7-4a0a-a380-65b6f941680a}/Temp/.php(6): Illuminate/Mail/Mailable->render()
+#24 {main}
+"} 
