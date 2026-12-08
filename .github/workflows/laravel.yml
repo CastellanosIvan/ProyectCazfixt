@@ -48,7 +48,7 @@ jobs:
           DB_DATABASE: database/database.sqlite
         run: php artisan db:seed --env=testing --force
 
-      - name: Ejecutar pruebas
+      - name: Ejecutar pruebas automáticas
         env:
           APP_ENV: testing
           DB_CONNECTION: sqlite
