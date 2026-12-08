@@ -7,6 +7,7 @@ use App\Models\Producto;
 use App\Models\Usuario;
 use App\Models\Venta;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Tests\TestCase;
 
 class CazFixtTest extends TestCase
@@ -94,6 +95,7 @@ class CazFixtTest extends TestCase
         $this->actingAs($comprador)->post('/ventas', [
             'producto_id' => $producto->id,
             'cantidad' => 3,
+            'comprobante' => UploadedFile::fake()->create('comprobante.pdf', 20, 'application/pdf'),
         ])->assertRedirect();
 
         $venta = Venta::latest('id')->firstOrFail();
