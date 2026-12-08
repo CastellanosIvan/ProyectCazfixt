@@ -17,6 +17,65 @@ class CazFixtTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_la_pagina_principal_responde_correctamente(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertStatus(200);
+    }
+
+    public function test_la_pagina_login_responde_correctamente(): void
+    {
+        $response = $this->get('/login');
+
+        $response->assertStatus(200);
+    }
+
+    public function test_el_dashboard_requiere_autenticacion(): void
+    {
+        $response = $this->get('/dashboard');
+
+        $response->assertRedirect('/login');
+    }
+
+    public function test_un_login_incorrecto_muestra_errores(): void
+    {
+        $response = $this->from('/login')->post('/login', [
+            'correo' => 'correo@incorrecto.com',
+            'clave' => 'incorrecto',
+        ]);
+
+        $response->assertSessionHasErrors('correo');
+    }
+
+    public function test_un_producto_se_registra_en_la_base_de_datos(): void
+    {
+        $admin = Usuario::factory()->administrador()->create();
+        $categoria = Categoria::factory()->create();
+
+        $this->actingAs($admin)->post('/productos', [
+            'nombre' => 'Teclado mecánico de prueba',
+            'descripcion' => 'Teclado mecánico usado para validar el registro automatizado del producto.',
+            'precio' => 500,
+            'existencia' => 10,
+            'activo' => 1,
+            'categorias' => [$categoria->id],
+        ])->assertRedirect();
+
+        $this->assertDatabaseHas('productos', [
+            'nombre' => 'Teclado mecánico de prueba',
+        ]);
+    }
+
+    public function test_un_usuario_autenticado_puede_acceder_al_dashboard(): void
+    {
+        $usuario = Usuario::factory()->cliente()->create();
+
+        $response = $this->actingAs($usuario)->get('/dashboard');
+
+        $response->assertStatus(200);
+    }
+
     public function test_las_paginas_publicas_responden(): void
     {
         foreach (['/', '/productos', '/categorias', '/quienes-somos', '/mision-vision', '/ubicacion', '/contacto', '/login', '/registro'] as $ruta) {
