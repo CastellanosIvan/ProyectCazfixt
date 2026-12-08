@@ -41,6 +41,13 @@ jobs:
           DB_DATABASE: database/database.sqlite
         run: php artisan migrate --env=testing --force
 
+      - name: Ejecutar seeders
+        env:
+          APP_ENV: testing
+          DB_CONNECTION: sqlite
+          DB_DATABASE: database/database.sqlite
+        run: php artisan db:seed --env=testing --force
+
       - name: Ejecutar pruebas
         env:
           APP_ENV: testing
