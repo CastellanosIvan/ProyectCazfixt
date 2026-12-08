@@ -3,11 +3,14 @@
 namespace Tests\Feature;
 
 use App\Models\Categoria;
+use App\Models\CodigoOtp;
 use App\Models\Producto;
 use App\Models\Usuario;
 use App\Models\Venta;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class CazFixtTest extends TestCase
@@ -26,10 +29,19 @@ class CazFixtTest extends TestCase
     public function test_un_administrador_inicia_sesion_y_entra_al_panel(): void
     {
         $admin = Usuario::factory()->administrador()->create();
+        Mail::fake();
 
         $this->post('/login', [
             'correo' => $admin->correo,
             'clave' => 'Password123',
+        ])->assertRedirect('/login/verificar');
+
+        CodigoOtp::where('usuario_id', $admin->id)->update([
+            'codigo' => Hash::make('123456'),
+        ]);
+
+        $this->post('/login/verificar', [
+            'codigo' => '123456',
         ])->assertRedirect('/dashboard');
 
         $this->assertAuthenticatedAs($admin);
