@@ -45,10 +45,16 @@
 
                     <div class="mb-3">
                         <label for="clave" class="form-label">Contraseña</label>
-                        <input type="password" id="clave" name="clave"
-                               class="form-control @error('clave') is-invalid @enderror"
-                               placeholder="••••••••" required autocomplete="current-password">
-                        @error('clave')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        <div class="input-group">
+                            <input type="password" id="clave" name="clave"
+                                   class="form-control @error('clave') is-invalid @enderror"
+                                   placeholder="••••••••" required autocomplete="current-password">
+                            <button class="btn btn-outline-cf" type="button" id="alternarClave"
+                                    aria-label="Mostrar contraseña" aria-pressed="false" title="Mostrar contraseña">
+                                <i class="bi bi-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        @error('clave')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                     </div>
 
                     <div class="form-check mb-4">
@@ -69,3 +75,19 @@
         </div>
     </div>
 @endsection
+
+@push('scripts')
+    <script>
+        const campoClave = document.getElementById('clave');
+        const botonAlternarClave = document.getElementById('alternarClave');
+
+        botonAlternarClave.addEventListener('click', () => {
+            const mostrar = campoClave.type === 'password';
+            campoClave.type = mostrar ? 'text' : 'password';
+            botonAlternarClave.setAttribute('aria-pressed', String(mostrar));
+            botonAlternarClave.setAttribute('aria-label', mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña');
+            botonAlternarClave.title = mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña';
+            botonAlternarClave.innerHTML = `<i class="bi ${mostrar ? 'bi-eye-slash' : 'bi-eye'}" aria-hidden="true"></i>`;
+        });
+    </script>
+@endpush
