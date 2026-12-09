@@ -3,10 +3,13 @@
 namespace Tests\Feature;
 
 use App\Models\Categoria;
+use App\Mail\CodigoVerificacionLogin;
 use App\Models\Producto;
 use App\Models\Usuario;
 use App\Models\Venta;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class CazFixtTest extends TestCase
@@ -25,10 +28,22 @@ class CazFixtTest extends TestCase
     public function test_un_administrador_inicia_sesion_y_entra_al_panel(): void
     {
         $admin = Usuario::factory()->administrador()->create();
+        Mail::fake();
 
         $this->post('/login', [
             'correo' => $admin->correo,
             'clave' => 'Password123',
+        ])->assertRedirect('/login/verificar');
+
+        $codigo = null;
+        Mail::assertSent(CodigoVerificacionLogin::class, function (CodigoVerificacionLogin $correo) use (&$codigo, $admin): bool {
+            $codigo = $correo->codigo;
+
+            return $correo->usuario->is($admin);
+        });
+
+        $this->post('/login/verificar', [
+            'codigo' => $codigo,
         ])->assertRedirect('/dashboard');
 
         $this->assertAuthenticatedAs($admin);
@@ -91,10 +106,19 @@ class CazFixtTest extends TestCase
             'existencia' => 10,
         ]);
 
+        $comprobante = new UploadedFile(
+            base_path('dsfd.pdf'),
+            'comprobante.pdf',
+            'application/pdf',
+            UPLOAD_ERR_OK,
+            true,
+        );
+
         $this->actingAs($comprador)->post('/ventas', [
             'producto_id' => $producto->id,
             'cantidad' => 3,
-        ])->assertRedirect();
+            'comprobante' => $comprobante,
+        ])->assertSessionHasNoErrors()->assertRedirect();
 
         $venta = Venta::latest('id')->firstOrFail();
 
