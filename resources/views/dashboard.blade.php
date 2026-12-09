@@ -222,6 +222,24 @@
                 </div>
             </div>
 
+            @if ($metricasAdministracion['productosAgotados'] > 0 || $metricasAdministracion['productosPorAgotarse'] > 0)
+                <div class="cf-alert {{ $metricasAdministracion['productosAgotados'] > 0 ? 'cf-alert-danger' : 'cf-alert-warning' }} mb-4" role="status">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    <strong>Alerta de inventario:</strong>
+                    @if ($metricasAdministracion['productosAgotados'] > 0)
+                        {{ $metricasAdministracion['productosAgotados'] }} producto(s) agotado(s).
+                    @endif
+                    @if ($metricasAdministracion['productosPorAgotarse'] > 0)
+                        {{ $metricasAdministracion['productosPorAgotarse'] }} producto(s) con pocas existencias (de 1 a 5 unidades).
+                    @endif
+                    <a class="alert-link ms-1" href="{{ route('productos.index') }}">Revisar catálogo</a>
+                </div>
+            @else
+                <div class="cf-alert cf-alert-success mb-4" role="status">
+                    <i class="bi bi-check-circle me-2"></i>Inventario sin alertas: los productos activos tienen más de 5 unidades.
+                </div>
+            @endif
+
             <div class="row g-3 mb-4">
                 <div class="col-6 col-xl-3">
                     <div class="kpi">

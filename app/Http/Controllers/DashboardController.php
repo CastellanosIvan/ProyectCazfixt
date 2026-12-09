@@ -209,6 +209,8 @@ class DashboardController extends Controller
             'totalProductos' => Producto::count(),
             'totalCategorias' => Categoria::count(),
             'totalVentas' => Venta::count(),
+            'productosAgotados' => Producto::where('activo', true)->where('existencia', 0)->count(),
+            'productosPorAgotarse' => Producto::where('activo', true)->whereBetween('existencia', [1, 5])->count(),
             'porRol' => [
                 'etiquetas' => $porRol->keys()->all(),
                 'valores' => $porRol->values()->all(),
