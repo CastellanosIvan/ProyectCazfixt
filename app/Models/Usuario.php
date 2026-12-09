@@ -68,6 +68,11 @@ class Usuario extends Authenticatable
         return $this->hasMany(Venta::class, 'cliente_id');
     }
 
+    public function resenas(): HasMany
+    {
+        return $this->hasMany(Resena::class, 'usuario_id');
+    }
+
     /** Ventas en las que el usuario actuó como vendedor. */
     public function ventasRealizadas(): HasMany
     {

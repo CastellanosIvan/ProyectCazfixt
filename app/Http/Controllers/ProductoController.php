@@ -45,6 +45,17 @@ class ProductoController extends Controller
 
         $producto->load(['categorias', 'vendedor', 'imagenes']);
 
+        $usuario = auth()->user();
+        $puedeResenar = $usuario
+            ? $usuario->compras()->where('producto_id', $producto->id)->exists()
+            : false;
+        $yaReseno = $usuario
+            ? $usuario->resenas()->where('producto_id', $producto->id)->exists()
+            : false;
+        $resenas = $producto->resenas()->with('usuario')->latest()->take(10)->get();
+        $totalResenas = $producto->resenas()->count();
+        $promedioResenas = (float) ($producto->resenas()->avg('puntuacion') ?? 0);
+
         $idsCategorias = $producto->categorias->pluck('id');
 
         $relacionados = Producto::with(['categorias', 'vendedor', 'imagenes'])
@@ -54,7 +65,15 @@ class ProductoController extends Controller
             ->take(3)
             ->get();
 
-        return view('productos.show', compact('producto', 'relacionados'));
+        return view('productos.show', compact(
+            'producto',
+            'relacionados',
+            'resenas',
+            'totalResenas',
+            'promedioResenas',
+            'puedeResenar',
+            'yaReseno'
+        ));
     }
 
     public function create(): View

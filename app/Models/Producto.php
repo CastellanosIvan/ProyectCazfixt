@@ -65,6 +65,11 @@ class Producto extends Model
         return $this->hasMany(Venta::class, 'producto_id');
     }
 
+    public function resenas(): HasMany
+    {
+        return $this->hasMany(Resena::class, 'producto_id');
+    }
+
     public function imagenes(): HasMany
     {
         return $this->hasMany(ProductoImagen::class, 'producto_id')->orderBy('orden')->orderBy('id');

@@ -104,6 +104,42 @@ class CazFixtTest extends TestCase
         $this->assertEquals(3000, (float) $venta->total);
     }
 
+    public function test_solo_un_comprador_puede_publicar_una_resena_por_producto(): void
+    {
+        $comprador = Usuario::factory()->cliente()->create();
+        $otroUsuario = Usuario::factory()->cliente()->create();
+        $producto = Producto::factory()->create();
+        $datosResena = [
+            'puntuacion' => 5,
+            'comentario' => 'El producto llegó en buenas condiciones.',
+        ];
+
+        $this->actingAs($otroUsuario)
+            ->post(route('productos.resenas.store', $producto), $datosResena)
+            ->assertSessionHas('error');
+
+        Venta::factory()
+            ->for($producto, 'producto')
+            ->for($comprador, 'cliente')
+            ->create(['vendedor_id' => $producto->usuario_id]);
+
+        $this->actingAs($comprador)
+            ->post(route('productos.resenas.store', $producto), $datosResena)
+            ->assertRedirect(route('productos.show', $producto).'#resenas');
+
+        $this->assertDatabaseHas('resenas', [
+            'producto_id' => $producto->id,
+            'usuario_id' => $comprador->id,
+            'puntuacion' => 5,
+        ]);
+
+        $this->actingAs($comprador)
+            ->post(route('productos.resenas.store', $producto), $datosResena)
+            ->assertSessionHas('error');
+
+        $this->assertDatabaseCount('resenas', 1);
+    }
+
     public function test_un_cliente_no_ve_ventas_de_terceros(): void
     {
         $venta = Venta::factory()->create();

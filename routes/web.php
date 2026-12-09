@@ -11,6 +11,7 @@ use App\Http\Controllers\DiagramaController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\ProductoController;
+use App\Http\Controllers\ResenaController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\VentaController;
 use App\Support\Bitacora;
@@ -84,6 +85,11 @@ Route::middleware('auth')->group(function (): void {
     Route::delete('/carrito/{producto}', [CarritoController::class, 'remove'])->whereNumber('producto')->name('carrito.remove');
     Route::delete('/carrito', [CarritoController::class, 'clear'])->name('carrito.clear');
     Route::post('/carrito/confirmar', [CarritoController::class, 'checkout'])->name('carrito.checkout');
+
+    // Reseñas: el controlador valida que el usuario haya comprado el producto.
+    Route::post('/productos/{producto}/resenas', [ResenaController::class, 'store'])
+        ->whereNumber('producto')
+        ->name('productos.resenas.store');
 
     // Perfil
     Route::get('/perfil', [PerfilController::class, 'edit'])->name('perfil.edit');
