@@ -65,44 +65,7 @@
                     </p>
                 </form>
 
-                <hr class="border-secondary opacity-25 my-4">
-
-                <div>
-                    <p class="small texto-muted mb-2">
-                        <i class="bi bi-lightning-charge me-1"></i>
-                        Acceso rápido de demostración · contraseña <code class="text-success">Password123</code>
-                    </p>
-                    <div class="d-grid gap-2">
-                        <button type="button" class="btn btn-outline-cf btn-sm d-flex justify-content-between align-items-center demo-acceso"
-                                data-correo="admin@cazfixt.test">
-                            <span><i class="bi bi-person-fill-gear me-2"></i>admin@cazfixt.test</span>
-                            <span class="badge-rol badge-admin">Administrador</span>
-                        </button>
-                        <button type="button" class="btn btn-outline-cf btn-sm d-flex justify-content-between align-items-center demo-acceso"
-                                data-correo="empleado@cazfixt.test">
-                            <span><i class="bi bi-person-badge me-2"></i>empleado@cazfixt.test</span>
-                            <span class="badge-rol badge-empleado">Empleado</span>
-                        </button>
-                        <button type="button" class="btn btn-outline-cf btn-sm d-flex justify-content-between align-items-center demo-acceso"
-                                data-correo="cliente@cazfixt.test">
-                            <span><i class="bi bi-person me-2"></i>cliente@cazfixt.test</span>
-                            <span class="badge-rol badge-cliente">Cliente</span>
-                        </button>
-                    </div>
-                </div>
             </div>
         </div>
     </div>
 @endsection
-
-@push('scripts')
-    <script>
-        document.querySelectorAll('.demo-acceso').forEach((boton) => {
-            boton.addEventListener('click', () => {
-                document.getElementById('correo').value = boton.dataset.correo;
-                document.getElementById('clave').value = 'Password123';
-                document.querySelector('form[method="POST"]').submit();
-            });
-        });
-    </script>
-@endpush
