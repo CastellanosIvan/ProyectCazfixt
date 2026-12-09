@@ -2,10 +2,61 @@
 
 @section('titulo', 'Venta '.$venta->folio)
 
+@push('estilos')
+    <style>
+        @page { size: A4 portrait; margin: 12mm; }
+
+        @media print {
+            html, body {
+                width: 100%;
+                min-height: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #fff !important;
+                color: #111 !important;
+                font-size: 9pt !important;
+            }
+
+            body { display: block !important; }
+            .cf-navbar, .cf-footer, .skip-link, .no-print { display: none !important; }
+            main#contenido { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+            .ticket-page, .ticket-page > .col-lg-8 { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+            .ticket-card {
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: visible !important;
+                border: 0 !important;
+                border-radius: 0 !important;
+                background: #fff !important;
+                color: #111 !important;
+                box-shadow: none !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+            .ticket-card h1, .ticket-card .fw-bold, .ticket-card th, .ticket-card td,
+            .ticket-card .texto-muted, .ticket-card .eyebrow { color: #111 !important; }
+            .ticket-card .row { --bs-gutter-y: .4rem; }
+            .ticket-card .mb-4 { margin-bottom: .6rem !important; }
+            .ticket-card .mt-4 { margin-top: .6rem !important; }
+            .ticket-card .p-3 { padding: .45rem !important; }
+            .ticket-card .table-responsive { overflow: visible !important; }
+            .ticket-card .table { width: 100% !important; table-layout: fixed; }
+            .ticket-card .table th, .ticket-card .table td {
+                padding: .35rem .4rem !important;
+                font-size: 8pt !important;
+                overflow-wrap: anywhere;
+            }
+            .ticket-card .cf-card-soft, .ticket-card .cf-alert { break-inside: avoid !important; }
+            .ticket-card a { color: #111 !important; text-decoration: none !important; }
+        }
+    </style>
+@endpush
+
 @section('contenido')
-    <div class="row justify-content-center">
+    <div class="row justify-content-center ticket-page">
         <div class="col-lg-8">
-            <nav aria-label="Ruta de navegación" class="mb-3">
+            <nav aria-label="Ruta de navegación" class="mb-3 no-print">
                 <ol class="breadcrumb small mb-0">
                     <li class="breadcrumb-item"><a href="{{ route('home') }}">Inicio</a></li>
                     <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Mi panel</a></li>
@@ -16,7 +67,7 @@
                 </ol>
             </nav>
 
-            <div class="card p-4 p-lg-5">
+            <div class="card p-4 p-lg-5 ticket-card">
                 <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
                     <div>
                         <span class="eyebrow">Comprobante de compra</span>
@@ -81,7 +132,7 @@
                 </div>
 
                 @if ($venta->comprobante_path)
-                    <div class="cf-card-soft p-3 mt-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <div class="cf-card-soft p-3 mt-3 d-flex flex-wrap align-items-center justify-content-between gap-2 no-print">
                         <span><i class="bi bi-file-earmark-lock2 me-2"></i>Comprobante guardado de forma privada.</span>
                         <a class="btn btn-outline-cf btn-sm" href="{{ route('ventas.comprobante', $venta) }}">
                             <i class="bi bi-download me-1"></i>Descargar comprobante
@@ -89,7 +140,7 @@
                     </div>
                 @endif
 
-                <div class="d-flex flex-wrap gap-2 mt-4">
+                <div class="d-flex flex-wrap gap-2 mt-4 no-print">
                     <a class="btn btn-cf" href="{{ route('productos.index') }}">Seguir comprando</a>
                     <a class="btn btn-outline-cf" href="{{ route('dashboard') }}">Ir a mi panel</a>
                     @can('viewAny', App\Models\Venta::class)
